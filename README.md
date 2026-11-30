@@ -1,58 +1,73 @@
-# sts2-image-versions
+# Spire Folio
 
-Versioned reference data for *Slay the Spire 2* game images and attributes. Images are reconstructed from the game itself and are not exact duplicates. I have done my best to make images as close as possible so that content creators can use them for their videos and streams.
+[![Spire Folio banner](assets/banner.jpg)](https://github.com/quality1441/spire-folio)
 
-**sts2-image-versions** keeps a durable, browsable history so anyone can look up *which image belonged to which game version*, without digging through local extract folders or old VODs.
+[![Slay the Spire 2](https://img.shields.io/badge/Slay%20the%20Spire%202-catalog-6e4b3a)](https://store.steampowered.com/app/2868840/Slay_the_Spire_2/)
+[![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://qaulity.s.gy/github)
+[![Patreon](https://img.shields.io/badge/Patreon-support-F96854?logo=patreon&logoColor=white)](https://www.patreon.com/cw/Qaulity)
 
-## Who this is for: 
-myself first but also .... other content creators, wiki authors, or people with an interest in the historical evolution of STS2.
+An archive of *Slay the Spire 2* cards, relics, and potions, one snapshot per stable build. Compare how art and text changed between versions, or pull a still for a stream or video.
 
-## My plan
+[Slay the Spire 2](https://store.steampowered.com/app/2868840/Slay_the_Spire_2/) · [Card changes](https://quality1441.github.io/spire-folio/) · [Stream the Spire](https://github.com/quality1441/stream-the-spire) · [Discord](https://qaulity.s.gy/github) · [Patreon](https://www.patreon.com/cw/Qaulity)
 
-Maintain a copy of assets with the meta-data of those assets for each stable release. 
+## Features
 
-I do not plan to capture beta builds. Why? It takes a considerable amount of time to capture each version.
+- **A folder for each stable patch**, with the cards, relics, and potions from that build.
+- **Side-by-side history**: diff folders, or read the card change list when text, cost, rarity, or type moves.
+- **WebP art** for cards, potions, and relics, laid out by character and rarity. Images are reconstructed from the game for use in videos and streams.
+- **`item-index.json`** in each version: name, description, rarity, energy cost, and image path.
+- **A filterable change report** for the latest jump, with counts by hero.
 
-### Reference by game version
+[Stream the Spire](https://github.com/quality1441/stream-the-spire) can read a snapshot and hold a card, relic, or potion on screen after the pick, so viewers can read it once the run has moved on.
 
-When art, names, or card text change between patches, tools and wikis need a stable source of truth per version. Each top-level folder (for example `v0.103.2/`) is a snapshot aligned to a specific STS2 build. You can diff folders across versions, pin a tool to a release, or link documentation to an exact patch.
+## Versions
 
-Content types are organized starting with **cards**, and expanding to **potions**, **relics**, and other item kinds as they are published here.
+| Folder | Notable | Card changes |
+| --- | --- | --- |
+| [v0.113.1](https://github.com/quality1441/spire-folio/tree/main/v0.113.1) | Adds the Fool, a new character | [Report](https://quality1441.github.io/spire-folio/) · [full diff](v0.113.1/README.md) (since v0.107.1) |
+| [v0.107.1](https://github.com/quality1441/spire-folio/tree/main/v0.107.1) | | |
+| [v0.103.3](https://github.com/quality1441/spire-folio/tree/main/v0.103.3) | | |
+| [v0.103.2](https://github.com/quality1441/spire-folio/tree/main/v0.103.2) | | |
 
-### Content creator overlay
+Notable calls out a milestone when the archive recorded one. Earlier folders are snapshots of the art and index. Change notes start at v0.113.1.
 
-This repo also backs Stream the Spire, a [**content-creation overlay**]([https://github.com/quality1441/sts2-stream-overlay](https://github.com/quality1441/stream-the-spire/releases)) for STS2 streamers and video creators. During live streams or recordings, the overlay can show card art, names, descriptions, and related details on screen so viewers can read them **after** the moment has passed, extremely useful when gameplay moves quickly and chat-only explanations disappear. 
+## Quick start
 
-I have been creating Slay the Spire 2 videos as time permits and been slowed by the editting effort involved. I like to display each item (card, relic, potion) on the screen _after_ the selection has been made in a larger format for the viewer to see the details.  [**Stream the Spire**]([https://github.com/quality1441/sts2-stream-overlay](https://github.com/quality1441/stream-the-spire/releases)) will do that automatically while I play the game, saving me multiple hours of editing per video.
+1. Open a version folder. The newest archive is [v0.113.1](https://github.com/quality1441/spire-folio/tree/main/v0.113.1).
+2. Browse `cards/`, `potions/`, or `relics/` and compare that folder with an older snapshot.
+3. Use `item-index.json` when you need the name, text, and file path together.
+4. Read what changed in that folder's `README.md`, or in the [card changes report](https://quality1441.github.io/spire-folio/).
+5. For a live overlay, point [Stream the Spire](https://github.com/quality1441/stream-the-spire) at the snapshot you want on screen.
 
-The overlay is meant to complement gameplay, not replace it: persistent, accurate visuals tied to the same versioned data this repository stores.
-
-## Repository layout
+## Catalog layout
 
 ```
 v<game-version>/
-  cards/           # Card metadata and references
-  potions/         # Potion metadata and references
-  relics/          # Relics metadata and references
-  item-index.json  # Catalog of all images in the set. Consumed by [Stream Overlay](https://github.com/quality1441/sts2-stream-overlay) project.
-  README.md        # Card changes since the previous version, when that page exists
-  ...
+  cards/
+  potions/
+  relics/
+  item-index.json
+  README.md          # present when a change page was written for that version
 ```
 
-- **Version folders** : Named after the game build (e.g. `v0.103.2/`). Add a new folder when a new patch is extracted and validated.
-- **Images** : Combined card art is stored as **WebP** under `cards/`, `potions/`, and `relics/`.
-  
-## Who might use this
+`item-index.json` is the file overlays and scripts should read. Image paths inside it are relative to that version folder.
 
-- **Content creators** : Overlays, panels, and “last seen card” style widgets for streams and YouTube.
-- **Tool and wiki authors** : Stable URLs and metadata per patch.
-- **Researchers and dataminers** : Compare how icons and text changed between versions.
-- **Viewers** : Indirectly, via creators and sites that reference this data.
+## Documentation
+
+- [Card changes, v0.107.1 to v0.113.1](https://quality1441.github.io/spire-folio/) (filter by hero, new, removed, or text)
+- [v0.113.1 change list with card art](v0.113.1/README.md)
+- Rebuild a version index after a new export: [`scripts/build-item-index.ps1`](scripts/build-item-index.ps1)
+
+## Community
+
+Suggestions are welcome. Collaborators are not being added right now.
+
+[My Game My Life Productions](https://mygamemylifeproductions.com/) · [Discord](https://qaulity.s.gy/github) · [YouTube](https://www.youtube.com/channel/UCt54IF_LhyLHAQbf1pB2BSA) · [Patreon](https://www.patreon.com/cw/Qaulity)
+
+## Roadmap
+
+- A new top-level folder for each stable release, after the art and index are checked.
 
 ## Disclaimer
 
-*Slay the Spire 2* and related trademarks are property of Mega Crit Games. This project is a fan/community resource and is **not** affiliated with or endorsed by Mega Crit. Use game assets and data in line with applicable terms and fair-use norms for your use case.
-
-## Contributing
-
-I am not looking for collaborators at this time but if you have suggestions, please feel free to share.
+*Slay the Spire 2* and related marks belong to Mega Crit. This is a fan catalog and is not affiliated with or endorsed by Mega Crit. Use the art and data in line with the terms that apply to your videos, streams, and tools.

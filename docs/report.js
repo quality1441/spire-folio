@@ -1,4 +1,4 @@
-const IMAGE_ROOT = "https://raw.githubusercontent.com/quality1441/sts2-image-versions/main/";
+const IMAGE_ROOT = "https://raw.githubusercontent.com/quality1441/spire-folio/main/";
 
 const data = await fetch(new URL("card-changes.json", import.meta.url)).then((response) => {
   if (!response.ok) throw new Error("Could not load card-changes.json");
