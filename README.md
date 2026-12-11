@@ -8,6 +8,8 @@
 
 An archive of *Slay the Spire 2* cards, relics, and potions, one snapshot per stable build. Compare how art and text changed between versions, or pull a still for a stream or video.
 
+[![Open the card changes report](https://img.shields.io/badge/Open%20the%20card%20changes%20report-f0c36a?style=for-the-badge&labelColor=1a120e)](https://quality1441.github.io/spire-folio/)
+
 [Slay the Spire 2](https://store.steampowered.com/app/2868840/Slay_the_Spire_2/) · [Card changes](https://quality1441.github.io/spire-folio/) · [Stream the Spire](https://github.com/quality1441/stream-the-spire) · [Discord](https://qaulity.s.gy/github) · [Patreon](https://www.patreon.com/cw/Qaulity)
 
 ## Features
@@ -16,14 +18,13 @@ An archive of *Slay the Spire 2* cards, relics, and potions, one snapshot per st
 - **Side-by-side history**: diff folders, or read the card change list when text, cost, rarity, or type moves.
 - **WebP art** for cards, potions, and relics, laid out by character and rarity. Images are reconstructed from the game for use in videos and streams.
 - **`item-index.json`** in each version: name, description, rarity, energy cost, and image path.
-- **A filterable change report** for the latest jump, with counts by hero.
-
-[Stream the Spire](https://github.com/quality1441/stream-the-spire) can read a snapshot and hold a card, relic, or potion on screen after the pick, so viewers can read it once the run has moved on.
+- **A [filterable change report](https://quality1441.github.io/spire-folio/)** across archived versions, with counts by hero.
 
 ## Versions
 
 | Folder | Notable | Card changes |
 | --- | --- | --- |
+| [v0.115.0](https://github.com/quality1441/spire-folio/tree/main/v0.115.0) | Fool balance pass. Adds Optimism and Twin Shot, removes Rapid Shot | [Report](https://quality1441.github.io/spire-folio/) · [full diff](v0.115.0/README.md) (since v0.113.1) |
 | [v0.113.1](https://github.com/quality1441/spire-folio/tree/main/v0.113.1) | Adds the Fool, a new character | [Report](https://quality1441.github.io/spire-folio/) · [full diff](v0.113.1/README.md) (since v0.107.1) |
 | [v0.107.1](https://github.com/quality1441/spire-folio/tree/main/v0.107.1) | | |
 | [v0.103.3](https://github.com/quality1441/spire-folio/tree/main/v0.103.3) | | |
@@ -33,11 +34,10 @@ Notable calls out a milestone when the archive recorded one. Earlier folders are
 
 ## Quick start
 
-1. Open a version folder. The newest archive is [v0.113.1](https://github.com/quality1441/spire-folio/tree/main/v0.113.1).
+1. Open a version folder.
 2. Browse `cards/`, `potions/`, or `relics/` and compare that folder with an older snapshot.
 3. Use `item-index.json` when you need the name, text, and file path together.
 4. Read what changed in that folder's `README.md`, or in the [card changes report](https://quality1441.github.io/spire-folio/).
-5. For a live overlay, point [Stream the Spire](https://github.com/quality1441/stream-the-spire) at the snapshot you want on screen.
 
 ## Catalog layout
 
@@ -54,19 +54,15 @@ v<game-version>/
 
 ## Documentation
 
-- [Card changes, v0.107.1 to v0.113.1](https://quality1441.github.io/spire-folio/) (filter by hero, new, removed, or text)
-- [v0.113.1 change list with card art](v0.113.1/README.md)
-- Rebuild a version index after a new export: [`scripts/build-item-index.ps1`](scripts/build-item-index.ps1)
+- [Card changes](https://quality1441.github.io/spire-folio/) (filter by version, hero, or what changed)
+- [v0.115.0 change list with card art](v0.115.0/README.md) (since v0.113.1)
+- [v0.113.1 change list with card art](v0.113.1/README.md) (since v0.107.1)
 
 ## Community
 
 Suggestions are welcome. Collaborators are not being added right now.
 
 [My Game My Life Productions](https://mygamemylifeproductions.com/) · [Discord](https://qaulity.s.gy/github) · [YouTube](https://www.youtube.com/channel/UCt54IF_LhyLHAQbf1pB2BSA) · [Patreon](https://www.patreon.com/cw/Qaulity)
-
-## Roadmap
-
-- A new top-level folder for each stable release, after the art and index are checked.
 
 ## Disclaimer
 
